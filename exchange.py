@@ -1,9 +1,13 @@
+import getpass
+import os
 import random
+import sys
 
-# Dados do investidor
-NOME = "Investidor"
-CPF = "12345678900"
-SENHA = "123456"
+# Dados de acesso: configure estas variaveis no ambiente antes de executar.
+# Assim, CPF e senha nao ficam gravados no codigo-fonte.
+NOME = os.getenv("EXCHANGE_NOME", "Investidor")
+CPF = os.getenv("EXCHANGE_CPF", "")
+SENHA = os.getenv("EXCHANGE_SENHA", "")
 
 # Cotações iniciais (valores de exemplo em reais)
 cotacoes = {
@@ -79,11 +83,11 @@ def registrar_extrato(mensagem):
 def consultar_saldo():
     global reais, bitcoin, ethereum, ripple
 
-    senha = input("Digite sua senha: ")
+    senha = getpass.getpass("Digite sua senha: ")
     if senha == SENHA:
         print("\n--- SALDO DA CARTEIRA ---")
         print("Nome:", NOME)
-        print("CPF:", CPF)
+        print("CPF: cadastrado")
         print("Reais: R$", round(reais, 2))
         print("Bitcoin:", round(bitcoin, 8))
         print("Ethereum:", round(ethereum, 8))
@@ -265,9 +269,14 @@ def atualizar_cotacoes():
 
 
 # LOGIN
-print("=== EXCHANGE DE CRIPTOMOEDAS ===")
+if not CPF or not SENHA:
+    print("Configure EXCHANGE_CPF e EXCHANGE_SENHA antes de executar.")
+    print("Consulte o README.md para ver as instrucoes.")
+    sys.exit(1)
+
+print("=== SIMULADOR ACADEMICO DE CRIPTOMOEDAS ===")
 cpf_digitado = input("Digite seu CPF (somente números): ")
-senha_digitada = input("Digite sua senha de 6 dígitos: ")
+senha_digitada = getpass.getpass("Digite sua senha: ")
 
 if cpf_digitado == CPF and senha_digitada == SENHA:
     print("\nLogin realizado com sucesso!")

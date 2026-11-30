@@ -1,0 +1,15 @@
+# Credenciais e configuracoes locais
+.env
+.env.*
+!.env.example
+
+# Dados locais do simulador
+saldo.txt
+cotacoes.txt
+extrato.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
